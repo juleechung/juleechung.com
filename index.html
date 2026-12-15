@@ -18,11 +18,16 @@ h1{font:800 clamp(26px,2.6vw,36px)/1 Manrope,sans-serif;letter-spacing:-.02em;ma
 header p{margin:0;font-size:15px;color:#22362a}
 .hint{position:fixed;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);margin:0;font-weight:600;font-size:15px;z-index:5}
 .dot{all:unset;position:absolute;z-index:4;cursor:pointer;height:9.7%;aspect-ratio:1;border-radius:50%;left:var(--x);top:var(--y);translate:-50% -50%;
-  box-shadow:0 1px 2px rgba(40,30,20,.35),0 8px 18px rgba(40,30,20,.22);transition:scale .35s cubic-bezier(.2,.8,.2,1)}
+  box-shadow:1px 2px 3px rgba(40,20,10,.4),7px 12px 14px rgba(45,22,10,.32);transition:scale .35s cubic-bezier(.2,.8,.2,1)}
 .dot:hover,.dot:focus-visible{scale:1.14;z-index:6}
-.dot img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dot img,.dot canvas{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+  -webkit-mask:radial-gradient(circle closest-side,#000 62%,rgba(0,0,0,.5) 86%,rgba(0,0,0,.08) 100%);mask:radial-gradient(circle closest-side,#000 62%,rgba(0,0,0,.5) 86%,rgba(0,0,0,.08) 100%)}
+/* Water drop: shaded where light enters, bright where it leaves, with a faint sheen */
+.dot::before,.dot::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.dot::before{background:radial-gradient(circle farthest-side at 76% 82%,rgba(255,252,240,.55),transparent 42%),radial-gradient(circle farthest-side at 22% 14%,rgba(20,12,6,.3),transparent 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset -3px -4px 8px rgba(255,255,255,.4)}
+.dot::after{background:radial-gradient(ellipse 50% 50%,rgba(255,255,255,.42),rgba(255,255,255,.16) 45%,transparent);inset:9% 54% 73% 16%;rotate:-34deg}
 .dot:focus-visible{outline:3px solid #fff;outline-offset:6px}
-.dot span{position:absolute;left:50%;top:calc(100% + 12px);translate:-50% 0;white-space:nowrap;background:#132018;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
+.dot span{position:absolute;z-index:1;left:50%;top:calc(100% + 12px);translate:-50% 0;white-space:nowrap;background:#132018;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
 .dot:hover span,.dot:focus-visible span{opacity:1}
 .reveal{position:fixed;inset:0;z-index:20;background:#132018;color:#eef3ee;clip-path:circle(0 at 50% 50%);visibility:hidden;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:auto}
@@ -54,6 +59,25 @@ header p{margin:0;font-size:15px;color:#22362a}
   const spots = [[202, 333], [493, 156], [762, 333], [230, 640], [493, 766], [734, 640], [215, 950], [493, 1085], [760, 950]];
   const dots = document.getElementById('dots'), stage = document.getElementById('stage');
   dots.innerHTML = PROJECTS.map((p, i) => `<button class="dot" data-i="${i}" aria-label="Open ${p.title}"><img src="${p.thumb}" alt=""><span>${p.title}</span></button>`).join('');
+  // Curve each picture like the view through a drop of water. If this fails, the flat picture stays.
+  const bend = .65, N = 360;
+  dots.querySelectorAll('img').forEach(async im => {
+    try {
+      const pic = new Image(); pic.src = im.src.startsWith('data:') ? im.src.replace('viewBox', 'width%3D%22800%22%20height%3D%22600%22%20viewBox') : im.src;
+      await pic.decode();
+      const s = Math.min(pic.naturalWidth, pic.naturalHeight), c = document.createElement('canvas'); c.width = c.height = N;
+      const g = c.getContext('2d'); g.drawImage(pic, (pic.naturalWidth - s) / 2, (pic.naturalHeight - s) / 2, s, s, 0, 0, N, N);
+      const from = g.getImageData(0, 0, N, N).data, out = g.createImageData(N, N), to = out.data;
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = (i + .5) / N * 2 - 1, v = (j + .5) / N * 2 - 1, r = Math.hypot(u, v); if (r >= 1) continue;
+        const k = r ? 1 - bend + bend * Math.asin(r) * 2 / Math.PI / r : 1;
+        const x = (u * k + 1) / 2 * N - .5, y = (v * k + 1) / 2 * N - .5;
+        const x0 = Math.max(0, Math.min(N - 2, x | 0)), y0 = Math.max(0, Math.min(N - 2, y | 0)), fx = x - x0, fy = y - y0, a = (y0 * N + x0) * 4, b = a + N * 4, t = (j * N + i) * 4;
+        for (let n = 0; n < 4; n++) to[t + n] = (from[a + n] * (1 - fx) + from[a + 4 + n] * fx) * (1 - fy) + (from[b + n] * (1 - fx) + from[b + 4 + n] * fx) * fy;
+      }
+      g.putImageData(out, 0, 0); im.replaceWith(c);
+    } catch (e) {}
+  });
   // Keep every circle on screen, even on a narrow phone where the photo is cropped at the sides.
   function place() {
     const r = stage.getBoundingClientRect(), d = r.height * .097, pad = d / 2 + 8;
