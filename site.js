@@ -105,6 +105,7 @@ function details(p, opts = {}) {
   return `<p class="d-kind">${p.group} · ${p.kind}</p>
     <h2 class="d-title">${p.title}</h2>
     <p class="d-meta">${p.meta}</p>
+    ${p.people ? `<p class="d-people">${p.people.map(n => n.replace(/ /g, '\u00a0')).join(', ')}</p>` : ''}
     <p class="d-what">${p.what}</p>
     <p class="d-role"><b>What I did.</b> ${p.role}</p>
     ${p.id === 'aap' && opts.fan ? '<div class="d-fan"></div>' : ''}

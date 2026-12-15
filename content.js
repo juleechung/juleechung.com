@@ -18,7 +18,8 @@ const SITE = {
   research: [
     {
       id: 'attention', title: 'Attention and Signal', kind: 'Human-robot interaction',
-      meta: 'CESAR Lab + PARCS Lab · with Sofia Hirschmann · 2026–',
+      meta: 'CESAR Lab + PARCS Lab · 2026–',
+      people: ['Julee Chung', 'Sofia Hirschmann', 'Stacy Marsella', 'Zhi Tan'],
       what: 'A human-robot collaboration study on how a robot should communicate its physical limits, framed by Clark’s principle of least collaborative effort.',
       role: 'I led the study design and IRB protocol, and built the teleoperation system and digital twin for a Stretch robot sharing a grocery put-away task.',
       link: '#'
@@ -26,13 +27,15 @@ const SITE = {
     {
       id: 'gesture', title: 'Gesture-Based HRI', kind: 'NSF DREAM research',
       meta: 'PARCS Lab + CESAR Lab · 2026',
+      people: ['Julee Chung', 'Stacy Marsella', 'Zhi Tan'],
       what: 'A real-time pipeline that lets the quadruped robot Spot recognize human gestures and ground ambiguous spoken instructions.',
       role: 'I built the pipeline, combining classical computer vision, YOLOv8 pose estimation, and vision-language models, and am moving inference onto the robot with a Jetson AGX Orin.',
       link: 'https://juleechung.github.io/', code: 'https://github.com/juleechung/multimodal_hri'
     },
     {
       id: 'art', title: 'Art in Context', kind: 'AI + creativity',
-      meta: 'CESAR Lab · with Parisa Torshizi · 2026–',
+      meta: 'CESAR Lab · 2026–',
+      people: ['Julee Chung', 'Parisa Ghanad Torshizi', 'Stacy Marsella'],
       what: 'An AI system that clusters an artist’s body of work by style and theme and writes interpretations using Panofsky’s levels of meaning.',
       role: 'I co-develop the system and study, comparing image-only and image-plus-metadata clustering, then asking artists to critique the results.',
       link: '#'
