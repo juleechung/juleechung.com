@@ -25,7 +25,7 @@ header p{margin:0;font-size:15px;color:#22362a}
 /* Water drop: shaded where light enters, bright where it leaves, with a faint sheen */
 .dot::before,.dot::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
 .dot::before{background:radial-gradient(circle farthest-side at 76% 82%,rgba(255,252,240,.55),transparent 42%),radial-gradient(circle farthest-side at 22% 14%,rgba(20,12,6,.3),transparent 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset -3px -4px 8px rgba(255,255,255,.4)}
-.dot::after{background:radial-gradient(ellipse 50% 50%,rgba(255,255,255,.42),rgba(255,255,255,.16) 45%,transparent);inset:9% 54% 73% 16%;rotate:-34deg}
+.dot::after{background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,.62) 20%,rgba(255,255,255,.34) 42%,rgba(255,255,255,.13) 64%,rgba(255,255,255,.03) 84%,transparent);inset:3% 46% 65% 8%;rotate:-34deg}
 .dot:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .dot span{position:absolute;z-index:1;left:50%;top:calc(100% + 12px);translate:-50% 0;white-space:nowrap;background:#132018;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
 .dot:hover span,.dot:focus-visible span{opacity:1}
