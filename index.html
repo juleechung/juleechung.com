@@ -20,7 +20,8 @@ header p{margin:0;font-size:15px;color:#22362a}
 .dot{all:unset;position:absolute;z-index:4;cursor:pointer;height:9.7%;aspect-ratio:1;border-radius:50%;left:var(--x);top:var(--y);translate:-50% -50%;
   --glow:244,180,40;box-shadow:0 0 24px 2px rgba(var(--glow),.42),0 0 52px 12px rgba(var(--glow),.3),8px 14px 22px rgba(45,22,10,.16);transition:scale .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .dot[data-glow=research]{--glow:22,150,118}.dot[data-glow=blue]{--glow:150,212,250}
-.dot:hover,.dot:focus-visible{box-shadow:0 0 28px 5px rgba(var(--glow),.55),0 0 64px 18px rgba(var(--glow),.4),8px 14px 22px rgba(45,22,10,.16)}
+.dot:hover,.dot:focus-visible{--glow:255,196,30;box-shadow:0 0 22px 7px rgba(var(--glow),.95),0 0 58px 22px rgba(var(--glow),.7),0 0 110px 44px rgba(var(--glow),.38)}
+.dot[data-glow=research]:is(:hover,:focus-visible){--glow:0,226,166}.dot[data-glow=blue]:is(:hover,:focus-visible){--glow:130,216,255}
 .dot:hover,.dot:focus-visible{scale:1.14;z-index:6}
 .dot img,.dot canvas{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
   -webkit-mask:radial-gradient(circle closest-side,#000 64%,rgba(0,0,0,.72) 84%,rgba(0,0,0,.34) 95%,rgba(0,0,0,.12) 100%);mask:radial-gradient(circle closest-side,#000 64%,rgba(0,0,0,.72) 84%,rgba(0,0,0,.34) 95%,rgba(0,0,0,.12) 100%)}
