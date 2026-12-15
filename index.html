@@ -60,7 +60,7 @@ header p{margin:0;font-size:15px;color:#22362a}
   // Circle centres, in pixels of the original photograph.
   const spots = [[202, 333], [493, 156], [762, 333], [230, 640], [493, 766], [734, 640], [215, 950], [493, 1085], [760, 950]];
   const dots = document.getElementById('dots'), stage = document.getElementById('stage');
-  const glow = p => p.group === 'Research' ? 'research' : ['book', 'beta', 'aap'].includes(p.id) ? 'blue' : 'saffron';
+  const glow = p => p.group === 'Research' ? 'research' : ['book', 'aap'].includes(p.id) ? 'blue' : 'saffron';
   dots.innerHTML = PROJECTS.map((p, i) => `<button class="dot" data-i="${i}" data-glow="${glow(p)}" aria-label="Open ${p.title}"><img src="${p.thumb}" alt=""><span>${p.title}</span></button>`).join('');
   // Curve each picture like the view through a drop of water. If this fails, the flat picture stays.
   const bend = .65, N = 360;
