@@ -93,7 +93,7 @@ function projectLinks(p) {
   else if (p.id === 'labels') L.push(['M+ exhibitions', p.link]);
   else if (p.id === 'aap') {
     L.push(['ArtAsiaPacific magazine', SITE.links.aap]);
-    SITE.aap.bylines.forEach(b => L.push([`“${b.title}” (No. ${b.issue})`, b.url]));
+    SITE.aap.bylines.forEach(b => L.push([`“${b.title}” (No. ${b.issue}${b.note ? ', ' + b.note : ''})`, b.page || b.url, !!b.page]));
     L.push(['All my articles on Muck Rack', SITE.links.muckrack]);
   }
   return L;
@@ -101,7 +101,7 @@ function projectLinks(p) {
 
 // Details block. opts.fan = true adds the fanned AAP covers.
 function details(p, opts = {}) {
-  const links = projectLinks(p).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
+  const links = projectLinks(p).map(([t, u, page]) => `<a href="${u}" target="_blank" rel="noopener"${page ? ' data-page' : ''}>${t} ${page ? '→' : '↗'}</a>`).join('');
   return `<p class="d-kind">${p.group} · ${p.kind}</p>
     <h2 class="d-title">${p.title}</h2>
     <p class="d-meta">${p.meta}</p>
@@ -114,3 +114,54 @@ function details(p, opts = {}) {
 function mountFan(root, o) { const el = root.querySelector('.d-fan'); if (el) fan(el, o); }
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Magazine page viewer: links marked data-page open here. Click the page to zoom.
+{
+  document.head.insertAdjacentHTML('beforeend', `<style>
+.reader{position:fixed;inset:0;z-index:60;background:#080d0a;display:none;grid-template-rows:auto minmax(0,1fr);color:#eef3ee}
+.reader.on{display:grid}
+.reader-bar{display:flex;align-items:center;gap:8px;padding:12px 16px}
+.reader-bar p{margin:0 auto 0 0;font-weight:600;font-size:15px}
+.reader-bar button{all:unset;cursor:pointer;min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;font-weight:700;font-size:18px;background:rgba(238,243,238,.14)}
+.reader-bar button:hover{background:rgba(238,243,238,.26)}
+.reader-bar button:focus-visible{outline:3px solid #f2c230;outline-offset:2px}
+.reader-view{overflow:auto;display:flex;padding:0 16px 16px}
+.reader-view img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;background:#fff}
+.reader.zoom .reader-view img{flex:none;max-width:none;max-height:none;cursor:zoom-out}
+</style>`);
+  const r = document.createElement('div');
+  r.className = 'reader'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-label', 'Magazine page');
+  r.innerHTML = `<div class="reader-bar"><p></p><button data-go="-1" aria-label="Previous page">←</button><button data-go="1" aria-label="Next page">→</button><button data-close aria-label="Close page">✕</button></div><div class="reader-view"><img alt=""></div>`;
+  document.body.appendChild(r);
+  const img = r.querySelector('img'), view = r.querySelector('.reader-view'), pages = SITE.aap.bylines.filter(b => b.page);
+  let at = 0, opener = null;
+  const show = i => {
+    at = (i + pages.length) % pages.length; const b = pages[at];
+    r.classList.remove('zoom'); img.src = b.page; img.alt = `ArtAsiaPacific No. ${b.issue}: ${b.title}, printed page`;
+    r.querySelector('p').textContent = `${b.title}, ArtAsiaPacific No. ${b.issue}`;
+  };
+  const close = () => { r.classList.remove('on'); if (opener) opener.focus(); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-page]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); opener = a; show(pages.findIndex(b => b.page === a.getAttribute('href'))); r.classList.add('on'); r.querySelector('[data-close]').focus();
+  });
+  r.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (go) show(at + +go.dataset.go);
+    else if (e.target.closest('[data-close]') || e.target === view) close();
+    else if (e.target === img) {
+      const b = img.getBoundingClientRect(), fx = (e.clientX - b.left) / b.width, fy = (e.clientY - b.top) / b.height;
+      if (r.classList.toggle('zoom')) { view.scrollLeft = fx * img.offsetWidth - view.clientWidth / 2; view.scrollTop = fy * img.offsetHeight - view.clientHeight / 2; }
+    }
+  });
+  addEventListener('keydown', e => {
+    if (!r.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
+    else if (e.key === 'ArrowRight') show(at + 1);
+    else if (e.key === 'ArrowLeft') show(at - 1);
+    else if (e.key === 'Tab') {
+      const f = [...r.querySelectorAll('button')], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  }, true);
+}
