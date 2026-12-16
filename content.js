@@ -99,8 +99,8 @@ const SITE = {
       { title: 'Mari Katayama', issue: 109, page: 'pages/mari-katayama.jpg' },
       { title: 'Pannaphan Yodmanee', issue: 110, page: 'pages/pannaphan-yodmanee.jpg' },
       { title: 'Miao Ying', issue: 111, page: 'pages/miao-ying.jpg' },
-      { title: 'Shirley Tse: The Polymer Multiverse', issue: 113, url: 'https://www.artasiapacific.com/issue/shirley-tse-the-polymer-multiverse' },
-      { title: 'Lin Tianmiao', issue: 110, page: 'pages/lin-tianmiao.jpg' }
+      { title: 'Lin Tianmiao', issue: 110, page: 'pages/lin-tianmiao.jpg' },
+      { title: 'Shirley Tse: The Polymer Multiverse', issue: 113, url: 'https://www.artasiapacific.com/issue/shirley-tse-the-polymer-multiverse' }
     ]
   }
 };
