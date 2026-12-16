@@ -11,7 +11,7 @@ const SITE = {
   ],
   links: {
     muckrack: 'https://muckrack.com/julee-wj-chung',
-    aap: 'https://www.artasiapacific.com/magazine/',
+    aap: 'https://www.artasiapacific.com/',
     dream: 'https://juleechung.github.io/',          // DREAM research website
     github: 'https://github.com/juleechung'          // CS projects
   },
@@ -96,12 +96,11 @@ const SITE = {
       cover: 'covers/' + n + '.jpg',
       url: 'https://www.artasiapacific.com/magazine/issue-' + n + '/' })),
     bylines: [
-      { title: 'Shirley Tse: The Polymer Multiverse', issue: 113, url: 'https://www.artasiapacific.com/issue/shirley-tse-the-polymer-multiverse' },
-      { title: 'Shanghai: Lin Tianmiao', issue: 110, url: 'https://www.artasiapacific.com/issue/shanghai-lin-tianmiao' },
-      { title: 'Lin Tianmiao review', issue: 110, note: 'print page', page: 'pages/lin-tianmiao.jpg' },
       { title: 'Mari Katayama', issue: 109, page: 'pages/mari-katayama.jpg' },
       { title: 'Pannaphan Yodmanee', issue: 110, page: 'pages/pannaphan-yodmanee.jpg' },
-      { title: 'Miao Ying', issue: 111, page: 'pages/miao-ying.jpg' }
+      { title: 'Miao Ying', issue: 111, page: 'pages/miao-ying.jpg' },
+      { title: 'Shirley Tse: The Polymer Multiverse', issue: 113, url: 'https://www.artasiapacific.com/issue/shirley-tse-the-polymer-multiverse' },
+      { title: 'Lin Tianmiao', issue: 110, page: 'pages/lin-tianmiao.jpg' }
     ]
   }
 };

@@ -93,7 +93,7 @@ function projectLinks(p) {
   else if (p.id === 'labels') L.push(['M+ exhibitions', p.link]);
   else if (p.id === 'aap') {
     L.push(['ArtAsiaPacific magazine', SITE.links.aap]);
-    SITE.aap.bylines.forEach(b => L.push([`“${b.title}” (No. ${b.issue}${b.note ? ', ' + b.note : ''})`, b.page || b.url, !!b.page]));
+    L.push({ heading: 'Selected writings', items: SITE.aap.bylines });
     L.push(['All my articles on Muck Rack', SITE.links.muckrack]);
   }
   return L;
@@ -101,7 +101,9 @@ function projectLinks(p) {
 
 // Details block. opts.fan = true adds the fanned AAP covers.
 function details(p, opts = {}) {
-  const links = projectLinks(p).map(([t, u, page]) => `<a href="${u}" target="_blank" rel="noopener"${page ? ' data-page' : ''}>${t} ${page ? '→' : '↗'}</a>`).join('');
+  const links = projectLinks(p).map(l => l.heading
+    ? `<h3>${l.heading}</h3><ul>${l.items.map(b => `<li><a href="${b.page || b.url}" target="_blank" rel="noopener"${b.page ? ' data-page' : ''}>${b.title} (Issue ${b.issue})</a></li>`).join('')}</ul>`
+    : `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('');
   return `<p class="d-kind">${p.group} · ${p.kind}</p>
     <h2 class="d-title">${p.title}</h2>
     <p class="d-meta">${p.meta}</p>
@@ -109,7 +111,7 @@ function details(p, opts = {}) {
     <p class="d-what">${p.what}</p>
     <p class="d-role"><b>What I did.</b> ${p.role}</p>
     ${p.id === 'aap' && opts.fan ? '<div class="d-fan"></div>' : ''}
-    ${links ? `<p class="d-links">${links}</p>` : ''}`;
+    ${links ? `<div class="d-links">${links}</div>` : ''}`;
 }
 function mountFan(root, o) { const el = root.querySelector('.d-fan'); if (el) fan(el, o); }
 

@@ -40,7 +40,10 @@ header p{margin:0;font-size:15px;color:#22362a}
 .d-kind{font-weight:600;font-size:14px;color:#a9c3b0;margin:0 0 8px}
 .d-title{font:800 clamp(34px,4.4vw,64px)/1 Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
 .d-meta{color:#a9c3b0;margin:0 0 22px}.d-meta:has(+.d-people){margin-bottom:4px}.d-people{font-weight:600;margin:0 0 22px}.d-what,.d-role{font-size:18px;margin:0 0 14px}
-.d-links a{display:table;margin:6px 16px 0 0;font-weight:800;color:#f2c230}
+.d-links{margin:16px 0}.d-links a{font-weight:800;color:#f2c230}.d-links>a{display:table;margin:6px 16px 0 0}
+.d-links h3{font:800 18px/1.4 Manrope,sans-serif;color:#fff;margin:20px 0 4px}
+.d-links ul{list-style:none;margin:0 0 20px;padding:0}.d-links li{position:relative;padding-left:24px;margin-top:6px}
+.d-links li::before{content:">"/"";position:absolute;left:0;font-weight:800;color:#f2c230}
 .d-fan{--cap:#eef3ee;margin:14px 0}
 .x{all:unset;position:fixed;top:18px;right:18px;z-index:30;width:48px;height:48px;border-radius:50%;background:#eef3ee;color:#132018;display:none;place-items:center;font-size:20px;cursor:pointer}
 .reveal.on~.x{display:grid}.x:focus-visible{outline:3px solid #f2c230;outline-offset:3px}
