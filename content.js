@@ -10,6 +10,7 @@ const SITE = {
     'I am now a researcher in the CESAR Lab and PARCS Lab at Northeastern University, where I am completing an MS in Computer Science.'
   ],
   links: {
+    email: 'imjuleechung@gmail.com',
     muckrack: 'https://muckrack.com/julee-wj-chung',
     aap: 'https://www.artasiapacific.com/',
     dream: 'https://juleechung.github.io/',          // DREAM research website

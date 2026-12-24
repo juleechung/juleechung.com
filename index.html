@@ -19,6 +19,12 @@ header{position:fixed;top:clamp(16px,3vw,36px);left:clamp(16px,3vw,40px);z-index
 h1{font:800 clamp(26px,2.6vw,36px)/1 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
 header p{margin:0;font-size:15px;font-weight:500;color:#22362a}
 .hint{position:fixed;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);margin:0;font-weight:600;font-size:15px;z-index:5}
+.contact{position:fixed;z-index:5;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);display:flex;gap:8px}
+.contact>*{all:unset;position:relative;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Manrope,sans-serif;color:#132018;background:rgba(225,238,226,.38);transition:background .2s}
+.contact>*:hover,.contact>*:focus-visible{background:rgba(225,238,226,.7)}.contact>*:focus-visible{outline:2px solid #132018;outline-offset:2px}
+.contact .tip{position:absolute;right:0;bottom:calc(100% + 10px);white-space:nowrap;background:#132018;color:#eef3ee;font:600 13px/1.5 Manrope,sans-serif;padding:7px 12px;border-radius:10px;text-align:right;opacity:0;pointer-events:none;translate:0 4px;transition:opacity .2s,translate .2s}
+.contact .tip small{display:block;font-size:12px;font-weight:500;color:#a9c3b0}
+.contact>*:hover .tip,.contact>*:focus-visible .tip,.contact>.show .tip{opacity:1;translate:0}
 .dot{all:unset;position:absolute;z-index:4;cursor:pointer;height:9.7%;aspect-ratio:1;border-radius:50%;left:var(--x);top:var(--y);translate:-50% -50%;
   --glow:255,196,30;box-shadow:0 0 22px 0 rgba(var(--glow),0),0 0 58px 0 rgba(var(--glow),0),0 0 110px 0 rgba(var(--glow),0),7px 12px 20px rgba(45,22,10,.24);transition:scale .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .dot[data-glow=green]{--glow:10,92,36}.dot[data-glow=blue]{--glow:130,216,255}
@@ -59,10 +65,24 @@ header p{margin:0;font-size:15px;font-weight:500;color:#22362a}
 <header><h1>Julee Chung</h1><p>Researcher working between art, language, and machine learning. Everything here started with a hand: painting, editing, pointing at a robot.</p></header>
 <div class="stage" id="stage"><img src="img/finger-wide.jpg" alt="A fingertip, photographed close up"><div id="dots"></div></div>
 <p class="hint">Touch a circle to open a project.</p>
+<div class="contact" id="contact"></div>
 <section class="reveal" id="rv" role="dialog" aria-modal="true" aria-label="Project"><div class="pic"><img id="rvImg" alt=""></div><div class="txt" id="rvTxt"></div></section>
 <button class="x" id="x" aria-label="Close">✕</button>
 <script src="content.js"></script><script src="site.js"></script>
 <script>
+{
+  // Contact button: @ copies the email address.
+  const c = document.getElementById('contact'), mail = SITE.links.email;
+  c.innerHTML = `<button id="mail" aria-label="Copy email address ${mail}"><span style="translate:0 -1px">@</span><span class="tip" aria-live="polite"><b>${mail}</b><small>Click to copy</small></span></button>`;
+  const b = c.querySelector('#mail'), note = b.querySelector('small'); let t;
+  b.onclick = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(mail); }
+    catch (e) { const f = document.createElement('textarea'); f.value = mail; document.body.appendChild(f); f.select(); ok = document.execCommand('copy'); f.remove(); }
+    note.textContent = ok ? 'Copied' : 'Press and hold to copy'; b.classList.add('show');
+    clearTimeout(t); t = setTimeout(() => { b.classList.remove('show'); note.textContent = 'Click to copy'; }, 2200);
+  };
+}
 {
   // Circle centres, in pixels of the original photograph.
   const spots = [[202, 333], [493, 156], [762, 333], [230, 640], [493, 766], [734, 640], [215, 950], [493, 1085], [760, 950]];
