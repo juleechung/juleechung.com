@@ -100,13 +100,15 @@ function projectLinks(p) {
 }
 
 // Details block. opts.fan = true adds the fanned AAP covers.
+// Lab names link to the lab homepages.
+const labs = t => t.replace(/CESAR Lab/g, `<a href="${SITE.links.cesar}" target="_blank" rel="noopener">CESAR Lab</a>`).replace(/PARCS Lab/g, `<a href="${SITE.links.parcs}" target="_blank" rel="noopener">PARCS Lab</a>`);
 function details(p, opts = {}) {
   const links = projectLinks(p).map(l => l.heading
     ? `<h3>${l.heading}</h3><ul>${l.items.map(b => `<li><a href="${b.page || b.url}" target="_blank" rel="noopener"${b.page ? ' data-page' : ''}>${b.title} (Issue ${b.issue})</a></li>`).join('')}</ul>`
     : `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('');
   return `<p class="d-kind">${p.group} · ${p.kind}${p.award ? `<span class="d-award"><img src="img/red-dot.png" alt="">${p.award.name}</span>` : ''}</p>
     <h2 class="d-title">${p.title}</h2>
-    <p class="d-meta">${p.meta}</p>
+    <p class="d-meta">${labs(p.meta)}</p>
     ${p.people ? `<p class="d-people">${p.people.map(n => n.replace(/ /g, '\u00a0')).join(', ')}</p>` : ''}
     <p class="d-what">${p.what}</p>
     <p class="d-role">${p.role}</p>

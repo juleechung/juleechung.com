@@ -11,6 +11,8 @@ const SITE = {
   ],
   links: {
     email: 'imjuleechung@gmail.com',
+    cesar: 'https://www.cesarlab.org/',
+    parcs: 'https://parcslab.fyi/',
     muckrack: 'https://muckrack.com/julee-wj-chung',
     aap: 'https://www.artasiapacific.com/',
     dream: 'https://juleechung.github.io/',          // DREAM research website
@@ -27,9 +29,9 @@ const SITE = {
       link: '#'
     },
     {
-      id: 'gesture', title: 'Gesture-Based HRI', kind: 'NSF DREAM research',
+      id: 'gesture', title: 'Gesture-Based HRI', kind: 'NSF DREAM Research Grant',
       meta: 'PARCS Lab + CESAR Lab · 2026',
-      people: ['Julee Chung', 'Stacy Marsella', 'Zhi Tan'],
+      people: ['Julee Chung', 'Zhi Tan', 'Stacy Marsella'],
       what: 'A real-time pipeline that lets the quadruped robot Spot recognize deictic (pointing/sweeping) gestures and ground ambiguous spoken instructions.',
       role: 'I built the pipeline, combining classical computer vision, YOLOv8 pose estimation, and vision-language models, and am moving inference onto the robot with a Jetson AGX Orin.',
       impact: 'A real-time gesture and speech pipeline running on Spot.',
