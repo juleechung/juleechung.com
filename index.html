@@ -6,16 +6,18 @@
 <title>Julee Chung</title>
 <meta name="description" content="Julee Chung is a researcher working between art, language, and AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;height:100vh;overflow:hidden;color:#132018;font:16px/1.55 Manrope,system-ui,sans-serif;background:#7f9f88}
 .stage{position:fixed;left:50%;top:50%;translate:-50% -50%;width:max(100vw,calc(100vh * 1.8987));height:max(100vh,calc(100vw / 1.8987))}
 .stage>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Soft green wash behind the name and intro, matched to the photo's own green */
+body::before{content:"";position:fixed;left:0;top:0;z-index:1;width:min(100vw,680px);height:min(100vh,420px);pointer-events:none;background:radial-gradient(ellipse 100% 100% at 0 0,rgba(147,157,148,.8),rgba(147,157,148,.45) 45%,rgba(147,157,148,0) 100%)}
 a{color:inherit}
-header{position:fixed;top:clamp(16px,3vw,36px);left:clamp(16px,3vw,40px);z-index:5;max-width:300px}
+header{position:fixed;top:clamp(16px,3vw,36px);left:clamp(16px,3vw,40px);z-index:5;max-width:314px}
 h1{font:800 clamp(26px,2.6vw,36px)/1 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
-header p{margin:0;font-size:15px;color:#22362a}
+header p{margin:0;font-size:15px;font-weight:500;color:#22362a}
 .hint{position:fixed;left:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);margin:0;font-weight:600;font-size:15px;z-index:5}
 .dot{all:unset;position:absolute;z-index:4;cursor:pointer;height:9.7%;aspect-ratio:1;border-radius:50%;left:var(--x);top:var(--y);translate:-50% -50%;
   --glow:255,196,30;box-shadow:0 0 22px 0 rgba(var(--glow),0),0 0 58px 0 rgba(var(--glow),0),0 0 110px 0 rgba(var(--glow),0),7px 12px 20px rgba(45,22,10,.24);transition:scale .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
@@ -122,8 +124,11 @@ header p{margin:0;font-size:15px;color:#22362a}
   const rv = document.getElementById('rv'), x = document.getElementById('x');
   let from = null, opener = null;
   const big = 'circle(150% at var(--cx) var(--cy))';
-  function open(btn) {
-    const p = PROJECTS[+btn.dataset.i], r = btn.getBoundingClientRect(); opener = btn;
+  let closing = 0;
+  function open(btn, push = true) {
+    const p = PROJECTS[+btn.dataset.i], r = btn.getBoundingClientRect(); opener = btn; clearTimeout(closing);
+    // Each open project is a step in the browser's history, so Back closes it.
+    if (push) history.pushState({ project: p.id }, '', '#' + p.id);
     document.getElementById('rvImg').src = p.img;
     const t = document.getElementById('rvTxt'); t.innerHTML = details(p, { fan: true }); mountFan(t, { width: 80, spread: 5, shift: 12 });
     from = `circle(${r.width / 2}px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`;
@@ -135,16 +140,24 @@ header p{margin:0;font-size:15px;color:#22362a}
     }));
     x.focus();
   }
-  function close() {
+  function hide() {
     if (!rv.classList.contains('on')) return;
     rv.classList.remove('done'); rv.style.clipPath = from;
-    setTimeout(() => { rv.classList.remove('on'); opener && opener.focus(); }, reduceMotion ? 0 : 750);
+    closing = setTimeout(() => { rv.classList.remove('on'); opener && opener.focus(); }, reduceMotion ? 0 : 750);
   }
+  // The close button and Escape step back in history; the history change does the closing.
+  const close = () => { if (!rv.classList.contains('on')) return; history.state && history.state.project ? history.back() : hide(); };
+  addEventListener('popstate', e => {
+    const r = document.querySelector('.reader'); if (r) r.classList.remove('on');
+    const i = e.state && e.state.project ? PROJECTS.findIndex(p => p.id === e.state.project) : -1;
+    i >= 0 ? open(dots.children[i], false) : hide();
+  });
   dots.addEventListener('click', e => { const b = e.target.closest('.dot'); if (b) open(b); });
   x.onclick = close; addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  // Link straight to a project with #id, e.g. #cabinet
+  // Link straight to a project with #id, e.g. #cabinet. Back then leads to the main page.
   const H = decodeURIComponent(location.hash.slice(1));
-  const hi = PROJECTS.findIndex(p => p.id === H); if (hi >= 0) open(dots.children[hi]);
+  const hi = PROJECTS.findIndex(p => p.id === H);
+  if (hi >= 0) { history.replaceState(null, '', location.pathname + location.search); open(dots.children[hi]); }
 }
 </script>
 </body>
