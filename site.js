@@ -110,7 +110,9 @@ function details(p, opts = {}) {
     ${p.people ? `<p class="d-people">${p.people.map(n => n.replace(/ /g, '\u00a0')).join(', ')}</p>` : ''}
     <p class="d-what">${p.what}</p>
     <p class="d-role">${p.role}</p>
-    ${p.impact ? `<p class="d-impact"><b>${p.group === 'Research' ? 'Contribution' : 'Impact'}:</b> ${p.impact}</p>` : ''}
+    ${!p.impact ? '' : Array.isArray(p.impact)
+      ? `<div class="d-impact"><b>Contributions:</b><ul>${p.impact.map(t => `<li>${t}</li>`).join('')}</ul></div>`
+      : `<p class="d-impact"><b>${p.group === 'Research' ? 'Contribution' : 'Impact'}:</b> ${p.impact}</p>`}
     ${p.id === 'aap' && opts.fan ? '<p class="d-tip"><i>Click a cover to access the back issue.</i></p><div class="d-fan"></div>' : ''}
     ${links ? `<div class="d-links">${links}</div>` : ''}`;
 }

@@ -3,7 +3,7 @@ const IMG = 'img/';
 const SITE = {
   name: 'Julee Chung',
   fullName: 'Julee (Woo Jin) Chung',
-  tagline: 'Researcher working between art, language, and AI.',
+  tagline: 'Researcher working between art, language, and machine learning.',
   about: [
     'I build and study AI agents that read the room: robots and models that understand the people around them and coordinate with us in ways we can trust.',
     'Before computer science, I spent nearly a decade working in culture and the arts as an editor and UX writer at M+ and ArtAsiaPacific in Hong Kong. I trained as a painter at RISD and an art historian at the Courtauld.',
@@ -29,7 +29,7 @@ const SITE = {
       id: 'gesture', title: 'Gesture-Based HRI', kind: 'NSF DREAM research',
       meta: 'PARCS Lab + CESAR Lab · 2026',
       people: ['Julee Chung', 'Stacy Marsella', 'Zhi Tan'],
-      what: 'A real-time pipeline that lets the quadruped robot Spot recognize human gestures and ground ambiguous spoken instructions.',
+      what: 'A real-time pipeline that lets the quadruped robot Spot recognize deictic (pointing/sweeping) gestures and ground ambiguous spoken instructions.',
       role: 'I built the pipeline, combining classical computer vision, YOLOv8 pose estimation, and vision-language models, and am moving inference onto the robot with a Jetson AGX Orin.',
       impact: 'A real-time gesture and speech pipeline running on Spot.',
       link: 'https://juleechung.github.io/', code: 'https://github.com/juleechung/multimodal_hri'
@@ -39,8 +39,8 @@ const SITE = {
       meta: 'CESAR Lab · 2026–',
       people: ['Julee Chung', 'Parisa Ghanad Torshizi', 'Stacy Marsella'],
       what: 'An AI system that clusters an artist’s body of work by style and theme and writes interpretations using Panofsky’s levels of meaning.',
-      role: 'I co-develop the system and study, comparing image-only and image-plus-metadata clustering, then asking artists to critique the results.',
-      impact: 'An evaluation method that asks artists to critique the AI’s reading of their work.',
+      role: 'I co-develop the VLM pipeline and study, comparing image-only and image-and-metadata clustering, then asking artist experts to critique the results. Currently recruiting artists for expert evaluation sessions.',
+      impact: ['Helps artists, estates, and curators see patterns and connections across a body of work, especially when the creator is no longer accessible.', 'Brings studio-manager support to independent and unrepresented artists.'],
       link: '#'
     }
   ],
@@ -83,7 +83,7 @@ const SITE = {
     },
     {
       id: 'labels', title: 'Exhibition Labels', kind: 'Gallery texts',
-      meta: 'M+ Museum · Opening displays · 2021',
+      meta: 'M+ Museum · Six opening displays · 2021',
       what: 'The labels and curatorial texts for the six exhibitions that opened M+ in November 2021, covering 1,539 works by 777 artists from over 35 countries.',
       role: 'I edited and proofread more than 350 labels and texts with the curators, turning complex research into clear writing for a general audience. I coordinated with the Chinese-language editors so the English, Traditional Chinese, and Simplified Chinese versions matched.',
       impact: '350+ labels across 6 opening exhibitions, seen by 2 million+ visitors in the first year.',
