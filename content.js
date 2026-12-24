@@ -78,14 +78,15 @@ const SITE = {
       what: 'The museum’s main online presence and often a visitor’s first contact with M+. It launched in three phases around the museum’s opening at the end of 2021.',
       role: 'As the museum’s sole UX writer, I led the content strategy and shaped the brand voice. I wrote and edited more than 110 pages, from membership checkout to collection pages, and worked with designers, developers, and translators on the trilingual site.',
       impact: '110+ pages in 3 languages for a museum launch that drew 2 million+ visitors in its first year.',
+      award: { name: 'Red Dot Design Award 2022', url: 'https://www.red-dot.org/project/m-museum-60780' },
       img: IMG + 'mplus-website.jpg',
       link: 'https://www.mplus.org.hk/en/'
     },
     {
       id: 'labels', title: 'Exhibition Labels', kind: 'Gallery texts',
-      meta: 'M+ Museum · Six opening displays · 2021',
+      meta: 'M+ Museum · Six inaugural exhibitions · 2021',
       what: 'The labels and curatorial texts for the six exhibitions that opened M+ in November 2021, covering 1,539 works by 777 artists from over 35 countries.',
-      role: 'I edited and proofread more than 350 labels and texts with the curators, turning complex research into clear writing for a general audience. I coordinated with the Chinese-language editors so the English, Traditional Chinese, and Simplified Chinese versions matched.',
+      role: 'I edited and proofread more than 350 labels and texts with the curators, turning complex research into clear writing for a general audience. I coordinated with the Chinese-language editors to align the English, Traditional Chinese, and Simplified Chinese versions.',
       impact: '350+ labels across 6 opening exhibitions, seen by 2 million+ visitors in the first year.',
       img: IMG + 'exhibition-labels-gallery.jpg',
       link: 'https://www.mplus.org.hk/en/exhibitions/'
