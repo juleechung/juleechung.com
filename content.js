@@ -20,25 +20,25 @@ const SITE = {
   },
   research: [
     {
-      id: 'attention', title: 'Attention and Signal', kind: 'Human-robot interaction',
+      id: 'attention', current: true, title: 'Attention and Signal', kind: 'Human-robot interaction',
       meta: 'CESAR Lab + PARCS Lab · 2026–',
       people: ['Julee Chung', 'Sofia Hirschmann', 'Zhi Tan', 'Stacy Marsella'],
       what: 'A human-robot collaboration study on how a robot should communicate its physical limits, framed by Clark’s principle of least collaborative effort.',
-      role: 'I led the study design and IRB protocol, and built the teleoperation system and digital twin for a Stretch robot sharing a grocery put-away task.',
+      role: 'I lead the study design and IRB protocol, and am building the teleoperation system and digital twin for a Stretch robot sharing a grocery put-away task.',
       impact: 'A study design and robot testbed for how robots signal their limits.',
       link: '#'
     },
     {
-      id: 'gesture', title: 'Gesture-Based HRI', kind: 'NSF DREAM Research Grant',
-      meta: 'PARCS Lab + CESAR Lab · 2026',
+      id: 'gesture', current: true, title: 'Gesture-Based HRI', kind: 'NSF DREAM Research Grant',
+      meta: 'PARCS Lab + CESAR Lab · 2026–',
       people: ['Julee Chung', 'Zhi Tan', 'Stacy Marsella'],
       what: 'A real-time pipeline that lets the quadruped robot Spot recognize deictic (pointing/sweeping) gestures and ground ambiguous spoken instructions.',
-      role: 'I built the pipeline, combining classical computer vision, YOLOv8 pose estimation, and vision-language models, and am moving inference onto the robot with a Jetson AGX Orin.',
+      role: 'I am building the pipeline, combining classical computer vision, YOLOv8 pose estimation, and vision-language models, and am moving inference onto the robot with a Jetson AGX Orin.',
       impact: 'A real-time gesture and speech pipeline running on Spot.',
       link: 'https://juleechung.github.io/', code: 'https://github.com/juleechung/multimodal_hri'
     },
     {
-      id: 'art', title: 'Art in Context', kind: 'AI + creativity',
+      id: 'art', current: true, title: 'Art in Context', kind: 'AI + creativity',
       meta: 'CESAR Lab · 2026–',
       people: ['Julee Chung', 'Parisa Ghanad Torshizi', 'Stacy Marsella'],
       what: 'An AI system that clusters an artist’s body of work by style and theme and writes interpretations using Panofsky’s levels of meaning.',

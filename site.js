@@ -106,7 +106,7 @@ function details(p, opts = {}) {
   const links = projectLinks(p).map(l => l.heading
     ? `<h3>${l.heading}</h3><ul>${l.items.map(b => `<li><a href="${b.page || b.url}" target="_blank" rel="noopener"${b.page ? ' data-page' : ''}>${b.title} (Issue ${b.issue})</a></li>`).join('')}</ul>`
     : `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('');
-  return `<p class="d-kind">${p.group} · ${p.kind}${p.award ? `<span class="d-award"><img src="img/red-dot.png" alt="">${p.award.name}</span>` : ''}</p>
+  return `<p class="d-kind">${p.group} · ${p.kind}${p.current ? '<span class="d-current">Current</span>' : ''}${p.award ? `<span class="d-award"><img src="img/red-dot.png" alt="">${p.award.name}</span>` : ''}</p>
     <h2 class="d-title">${p.title}</h2>
     <p class="d-meta">${labs(p.meta)}</p>
     ${p.people ? `<p class="d-people">${p.people.map(n => n.replace(/ /g, '\u00a0')).join(', ')}</p>` : ''}
@@ -115,6 +115,7 @@ function details(p, opts = {}) {
     ${!p.impact ? '' : Array.isArray(p.impact)
       ? `<div class="d-impact"><b>Contributions:</b><ul>${p.impact.map(t => `<li>${t}</li>`).join('')}</ul></div>`
       : `<p class="d-impact"><b>${p.group === 'Research' ? 'Contribution' : 'Impact'}:</b> ${p.impact}</p>`}
+    ${p.current ? '<p class="d-status"><i>Manuscript in preparation</i></p>' : ''}
     ${p.id === 'aap' && opts.fan ? '<p class="d-tip"><i>Click a cover to access the back issue.</i></p><div class="d-fan"></div>' : ''}
     ${links ? `<div class="d-links">${links}</div>` : ''}`;
 }
