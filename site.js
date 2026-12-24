@@ -77,7 +77,7 @@ const PROJECTS = [
   ...SITE.research.map(r => ({ ...r, group: 'Research', img: r.id === 'gesture' ? IMG + 'julee-spot.jpg' : RESEARCH_ART[r.id] })),
   ...SITE.editorial.map(e => ({ ...e, group: e.id === 'book' ? 'Editorial' : 'Museum' })),
   { id: 'aap', group: 'Editorial', title: SITE.aap.title, kind: SITE.aap.kind, meta: SITE.aap.meta,
-    what: SITE.aap.what, role: SITE.aap.role, img: 'covers/113.jpg', link: SITE.links.aap }
+    what: SITE.aap.what, role: SITE.aap.role, impact: SITE.aap.impact, img: 'covers/113.jpg', link: SITE.links.aap }
 ];
 // Small versions for circles, tiles and spines, so they appear at once.
 PROJECTS.forEach(p => { p.thumb = p.img.startsWith(IMG) ? IMG + 'thumb/' + p.img.slice(IMG.length).replace(/\.\w+$/, '.jpg') : p.img; });
@@ -109,8 +109,9 @@ function details(p, opts = {}) {
     <p class="d-meta">${p.meta}</p>
     ${p.people ? `<p class="d-people">${p.people.map(n => n.replace(/ /g, '\u00a0')).join(', ')}</p>` : ''}
     <p class="d-what">${p.what}</p>
-    <p class="d-role"><b>What I did.</b> ${p.role}</p>
-    ${p.id === 'aap' && opts.fan ? '<div class="d-fan"></div>' : ''}
+    <p class="d-role">${p.role}</p>
+    ${p.impact ? `<p class="d-impact"><b>${p.group === 'Research' ? 'Contribution' : 'Impact'}:</b> ${p.impact}</p>` : ''}
+    ${p.id === 'aap' && opts.fan ? '<p class="d-tip"><i>Click a cover to access the back issue.</i></p><div class="d-fan"></div>' : ''}
     ${links ? `<div class="d-links">${links}</div>` : ''}`;
 }
 function mountFan(root, o) { const el = root.querySelector('.d-fan'); if (el) fan(el, o); }

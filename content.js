@@ -22,6 +22,7 @@ const SITE = {
       people: ['Julee Chung', 'Sofia Hirschmann', 'Stacy Marsella', 'Zhi Tan'],
       what: 'A human-robot collaboration study on how a robot should communicate its physical limits, framed by Clark’s principle of least collaborative effort.',
       role: 'I led the study design and IRB protocol, and built the teleoperation system and digital twin for a Stretch robot sharing a grocery put-away task.',
+      impact: 'A study design and robot testbed for how robots signal their limits.',
       link: '#'
     },
     {
@@ -30,6 +31,7 @@ const SITE = {
       people: ['Julee Chung', 'Stacy Marsella', 'Zhi Tan'],
       what: 'A real-time pipeline that lets the quadruped robot Spot recognize human gestures and ground ambiguous spoken instructions.',
       role: 'I built the pipeline, combining classical computer vision, YOLOv8 pose estimation, and vision-language models, and am moving inference onto the robot with a Jetson AGX Orin.',
+      impact: 'A real-time gesture and speech pipeline running on Spot.',
       link: 'https://juleechung.github.io/', code: 'https://github.com/juleechung/multimodal_hri'
     },
     {
@@ -38,6 +40,7 @@ const SITE = {
       people: ['Julee Chung', 'Parisa Ghanad Torshizi', 'Stacy Marsella'],
       what: 'An AI system that clusters an artist’s body of work by style and theme and writes interpretations using Panofsky’s levels of meaning.',
       role: 'I co-develop the system and study, comparing image-only and image-plus-metadata clustering, then asking artists to critique the results.',
+      impact: 'An evaluation method that asks artists to critique the AI’s reading of their work.',
       link: '#'
     }
   ],
@@ -45,40 +48,45 @@ const SITE = {
     {
       id: 'book', title: 'M+ Collections: Highlights', kind: 'Book · Thames & Hudson',
       meta: 'M+ Museum · 432 pages · 2022',
-      what: 'A 432-page survey of M+’s collection of visual culture, co-published with Thames & Hudson for the museum’s opening.',
-      role: 'As the English editor, I edited artist entries and thematic essays, fact-checked hundreds of entries, and managed the editing timeline with curators and the publisher.',
+      what: 'An illustrated companion to the M+ collection, published by Thames & Hudson in 2022. Its 432 pages and about 725 illustrations cover more than 300 artists, designers, and filmmakers from the 1950s to today.',
+      role: 'I edited every artist entry and thematic essay, fact-checked biographies and artwork details, and helped build the index. I worked with curators, writers, and the publisher to keep the editing on schedule for translation and print.',
+      impact: '432 pages and 300+ artists in the first book on the M+ collection.',
       img: IMG + 'M-collections-hardcover.webp',
       link: 'https://www.thamesandhudsonusa.com/books/m-collections-highlights-hardcover'
     },
     {
       id: 'cabinet', title: 'The Cabinet', kind: 'Interactive exhibition',
       meta: 'M+ Museum · 2021',
-      what: 'A moving gallery of 40 panels and 200+ works, shuffled through the day by a robotic arm, where visitors play an interpretation game on iPads or their phones.',
-      role: 'I wrote and edited the bilingual UX copy for the companion app, shaping its tone, clarity, and usability for a wide public audience.',
+      what: 'A gallery of forty movable panels showing more than 200 works, which rotate every two hours. Visitors play an interpretation game on iPads in the gallery or on their own phones.',
+      role: 'I crafted the game’s interface copy and edited the exhibition texts with the M+ Learning team, so that every prompt felt clear and welcoming to visitors with any level of art knowledge.',
+      impact: '200+ artworks made approachable through play.',
       img: IMG + 'the-cabinet-museum.png',
       link: 'https://www.mplus.org.hk/en/exhibitions/the-cabinet/'
     },
     {
       id: 'beta', title: 'M+ Collections Beta', kind: 'Digital product',
-      meta: 'M+ Museum · Digital Team',
-      what: 'M+’s first open-access online collection, launched in 2018 so visitors could explore thousands of objects of visual culture before the building opened.',
-      role: 'As the Digital Team’s UX writer, I shaped the interface copy and content voice, working with designers and engineers across a multilingual platform.',
+      meta: 'M+ Museum · Researcher & Writer · 2019',
+      what: 'M+’s first open-access online collection, launched in 2019 with about 5,000 works. It is now part of the main M+ website, with over 12,500 searchable works.',
+      role: 'I researched the works and wrote the artwork descriptions published on the site.',
+      impact: 'Opened about 5,000 artworks and design objects from the museum collection to the public online.',
       img: IMG + 'M-collections-beta.jpg',
       link: 'https://www.mplus.org.hk/en/collection/'
     },
     {
       id: 'website', title: 'M+ Website', kind: 'Website',
       meta: 'M+ Museum · Digital Team · 2021',
-      what: 'The museum’s bilingual website, relaunched for the opening of the M+ building in November 2021.',
-      role: 'As the Digital Team’s UX writer, I wrote and edited the interface copy in English and worked with translators, designers, and developers on a consistent bilingual voice.',
+      what: 'The museum’s main online presence and often a visitor’s first contact with M+. It launched in three phases around the museum’s opening at the end of 2021.',
+      role: 'As the museum’s sole UX writer, I led the content strategy and shaped the brand voice. I wrote and edited more than 110 pages, from membership checkout to collection pages, and worked with designers, developers, and translators on the trilingual site.',
+      impact: '110+ pages in 3 languages for a museum launch that drew 2 million+ visitors in its first year.',
       img: IMG + 'mplus-website.jpg',
       link: 'https://www.mplus.org.hk/en/'
     },
     {
       id: 'labels', title: 'Exhibition Labels', kind: 'Gallery texts',
       meta: 'M+ Museum · Opening displays · 2021',
-      what: 'The wall texts and object labels for the museum’s opening displays: hundreds of bilingual texts across the galleries.',
-      role: 'I edited the English labels and wall texts with curators, keeping hundreds of entries accurate, consistent, and readable for a general audience.',
+      what: 'The labels and curatorial texts for the six exhibitions that opened M+ in November 2021, covering 1,539 works by 777 artists from over 35 countries.',
+      role: 'I edited and proofread more than 350 labels and texts with the curators, turning complex research into clear writing for a general audience. I coordinated with the Chinese-language editors so the English, Traditional Chinese, and Simplified Chinese versions matched.',
+      impact: '350+ labels across 6 opening exhibitions, seen by 2 million+ visitors in the first year.',
       img: IMG + 'exhibition-labels-gallery.jpg',
       link: 'https://www.mplus.org.hk/en/exhibitions/'
     }
@@ -87,7 +95,8 @@ const SITE = {
     title: 'ArtAsiaPacific', kind: 'Magazine',
     meta: 'Assistant Editor · Issues 105–113 · 2017–2019',
     what: 'An award-winning magazine on contemporary art and culture across Asia, the Pacific, and the Middle East.',
-    role: 'I copyedited and proofread features, coordinated writers and interns, and managed the editorial timeline across print, online, and social.',
+    role: 'I pitched, wrote, and published articles, exhibition reviews, and artist interviews under the byline Julee WJ Chung. I also edited and proofread contributors’ work for print and online, managed the editorial timeline, mentored interns, and gave lectures on modern and contemporary art from Asia.',
+    impact: '9 print issues read across Asia, North America, and Europe.',
     issues: [
       [105,'Sep/Oct 2017','AAP105-20FULL.jpg'],[106,'Nov/Dec 2017','AAP106-20FULL.jpg'],[107,'Mar/Apr 2018','AAP107_FULL.jpg'],
       [108,'May/Jun 2018','AAP108_FULL.jpg'],[109,'Jul/Aug 2018','AAP109_FULL.jpg'],[110,'Sep/Oct 2018','AAP110_FULL.jpg'],
