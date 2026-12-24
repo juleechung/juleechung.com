@@ -22,7 +22,7 @@ const SITE = {
     {
       id: 'attention', title: 'Attention and Signal', kind: 'Human-robot interaction',
       meta: 'CESAR Lab + PARCS Lab · 2026–',
-      people: ['Julee Chung', 'Sofia Hirschmann', 'Stacy Marsella', 'Zhi Tan'],
+      people: ['Julee Chung', 'Sofia Hirschmann', 'Zhi Tan', 'Stacy Marsella'],
       what: 'A human-robot collaboration study on how a robot should communicate its physical limits, framed by Clark’s principle of least collaborative effort.',
       role: 'I led the study design and IRB protocol, and built the teleoperation system and digital twin for a Stretch robot sharing a grocery put-away task.',
       impact: 'A study design and robot testbed for how robots signal their limits.',
